@@ -1,0 +1,36 @@
+name: Test CI/CD Spring Boot 
+ 
+on: 
+  push: 
+    branches: [ main ] 
+  workflow_dispatch: 
+ 
+jobs: 
+  build_job: 
+    name: "Build Test" 
+    runs-on: ubuntu-latest 
+    steps: 
+    - name: Affichage job 
+      run: | 
+        echo "🚀 JOB EN COURS: ${{ github.job }}" 
+        echo "👤 Utilisateur: ${{ github.actor }}" 
+ 
+  test_job: 
+    name: "Test Unitaire" 
+    runs-on: ubuntu-latest 
+    needs: build_job 
+    steps: 
+    - name: Affichage job 
+      run: | 
+        echo "🚀 JOB EN COURS: ${{ github.job }}" 
+        echo "👤 Utilisateur: ${{ github.actor }}" 
+ 
+  deploy_job: 
+    name: "Déploiement" 
+    runs-on: ubuntu-latest 
+    needs: [build_job, test_job] 
+    steps: 
+    - name: Affichage job 
+      run: | 
+        echo "🚀 JOB EN COURS: ${{ github.job }}" 
+        echo "👤 Utilisateur: ${{ github.actor }}" 
